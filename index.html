@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مشتريات سومو</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<meta name="theme-color" content="#3a1230">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top"><div class="w"><div class="hd"><h1><img src="images/icon.png" alt="" width="40" height="40">مشتريات سومو</h1><button data-a="lang" id="b-lang" lang="en">English</button></div>
+  <nav id="nav" aria-label="الصفحات" hidden><a href="#orders">الطلبات<b id="n-new"></b></a><a href="#prices">الأسعار</a><a href="#add">إضافة</a><a href="#request">صفحة الشيف</a></nav></div></header>
+<div id="note" role="status" hidden><div class="w"></div></div>
+
+<main class="w">
+<p id="wait" class="m" style="padding-block:40px">لحظة، نفتح الصفحة…</p>
+
+<section class="v" id="v-orders">
+  <h2 id="o-h"></h2>
+  <ul class="how" id="o-how" hidden>
+    <li><b>الشيف أو البار يطلب</b>من جواله، ويوصلك طلبه على الواتساب.</li>
+    <li><b>أنت توافق</b>تلصق الرسالة هنا، وتعدّل على الطلب أو توافق.</li>
+    <li><b>ترسل للأرخص</b>يتقسم على أرخص مورد لكل صنف، ورسالة الواتساب جاهزة.</li>
+  </ul>
+  <form id="fw" class="card" style="margin-top:20px"><h3>وصلك طلب على الواتساب؟</h3><label for="w-t" style="margin:6px 0 10px">انسخ الرسالة كاملة والصقها هنا<textarea id="w-t" rows="3" required></textarea></label><button class="go">أضف الطلب</button></form>
+  <div class="cols" id="o-cols"><div id="o-new"></div><div id="o-buy"></div></div>
+  <div id="o-old" style="margin-top:34px" hidden><div class="row"><h3 style="flex:1 1 160px;font-size:22px">الطلبات السابقة</h3><label for="o-d" style="grid-template-columns:auto auto;align-items:center;gap:10px">تاريخ معيّن<input id="o-d" data-k="hd" type="date"></label><button class="txt" data-a="hall" id="o-all" hidden>كل الأيام</button></div><div id="o-oldl"></div><button data-a="hmore" id="o-more" style="margin-top:14px" hidden>اعرض أكثر</button></div>
+</section>
+
+<section class="v" id="v-prices">
+  <h2>مين الأرخص؟</h2>
+  <p class="m" style="margin-bottom:16px">الرقم الأصفر هو أقل سعر للوحدة بالريال قبل الضريبة. اضغط على الصنف لترى باقي الموردين.</p>
+  <div class="row"><input id="p-q" data-k="pq" type="search" placeholder="ابحث عن صنف" aria-label="ابحث عن صنف" style="flex:1 1 220px"><button class="go" data-a="price">سجّل سعرًا جديدًا</button></div>
+  <div class="chips" id="p-cats"></div>
+  <div id="p-list"></div>
+</section>
+
+<section class="v" id="v-add">
+  <h2>وش تبي تضيف؟</h2>
+  <div class="seg" role="group" aria-label="نوع الإضافة"><button data-a="tab" data-v="inv">فاتورة</button><button data-a="tab" data-v="bp">أسعار مورد</button><button data-a="tab" data-v="sup">مورد جديد</button></div>
+
+  <div id="t-inv">
+    <form id="fi">
+      <div class="g3"><label for="i-sup">المورد<input id="i-sup" data-inv="sup" list="dl-sup" required></label><label for="i-no">رقم الفاتورة<input id="i-no" data-inv="no"></label><label for="i-d">تاريخها (فاضي يعني اليوم)<input id="i-d" data-inv="d" type="date"></label></div>
+      <h3 style="margin-top:24px">الأصناف</h3><p class="m" style="margin-bottom:10px">السعر للوحدة قبل الضريبة.</p>
+      <div id="i-lines"></div><button type="button" data-a="iadd" style="margin-top:10px">أضف صنف</button>
+      <div class="tot" id="i-tot"></div><button class="go" id="b-inv" style="min-height:56px;width:100%;max-width:420px;font-size:19px">احفظ الفاتورة</button>
+    </form>
+    <div id="i-rec" class="rec" style="margin-top:40px" hidden><h3 style="margin-bottom:10px">الفواتير المسجلة</h3><div id="i-recl"></div></div>
+  </div>
+
+  <div id="t-bp" hidden>
+    <label for="b-sup" style="max-width:420px">اختر المورد<select id="b-sup"></select></label>
+    <div id="b-body" hidden><p class="m" style="margin:16px 0 8px">اكتب السعر الجديد للأصناف اللي تغيّرت فقط، قبل الضريبة. الباقي خله فاضي.</p><div id="b-list"></div>
+      <div class="row" style="margin-top:14px;max-width:520px"><input id="b-item" list="dl-item" placeholder="صنف ثاني يبيعه هذا المورد" aria-label="أضف صنفًا للمورد" style="flex:1 1 200px"><button data-a="badd">أضفه</button></div>
+      <button class="go" data-a="bsave" id="b-bsave" style="margin-top:20px;min-height:56px;width:100%;max-width:420px;font-size:19px">احفظ الأسعار</button></div>
+  </div>
+
+  <div id="t-sup" hidden>
+    <form id="fu" class="g" style="max-width:520px"><label for="u-n">اسم المورد<input id="u-n" required></label><label for="u-p">رقم الواتساب<input id="u-p" type="tel" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:start"></label><label for="u-t">وش يبيع؟<input id="u-t" placeholder="مثال: خضار وفواكه"></label><div class="row"><button class="go" id="b-u" style="flex:1">احفظ المورد</button><button type="button" data-a="ucancel" id="u-x" hidden>إلغاء</button></div></form>
+    <h3 style="margin:38px 0 10px">الموردين عندك</h3><div id="u-list"></div>
+  </div>
+  <div class="card" id="bk" style="margin-top:44px"><h3>بياناتك محفوظة في هذا الجهاز فقط</h3><p class="m" style="margin:6px 0 12px">نزّل نسخة كل أسبوع، واسترجعها إذا غيّرت الجهاز أو المتصفح.</p><div class="row"><button class="go" data-a="bsaveall">نزّل نسخة</button><label for="bk-f" class="btn" style="display:inline-flex;font-size:17px;color:var(--ink);background:var(--bg);border-radius:10px">حمّل ملف البيانات</label><input id="bk-f" type="file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;min-height:1px;padding:0"></div></div>
+</section>
+
+<section class="v" id="v-request">
+  <div id="r-who" hidden><h2>أنت من المطبخ أو البار؟</h2><div class="big"><button class="lem" data-a="sec" data-v="kitchen">المطبخ</button><button class="go" data-a="sec" data-v="bar">البار</button></div></div>
+  <div id="r-main" hidden>
+    <div class="row"><h2 id="r-h" style="flex:1"></h2><button class="txt" data-a="sec" data-v="" id="r-sw"></button></div>
+    <div id="r-last" hidden></div>
+    <input id="r-q" data-k="rq" type="search" placeholder="ابحث عن صنف" aria-label="ابحث عن صنف" style="margin-top:14px">
+    <div class="chips" id="r-cats"></div>
+    <div id="r-list"></div>
+    <form id="fx" class="card" style="margin-top:22px"><h3 style="margin-bottom:10px">الصنف مو موجود؟ اكتبه هنا</h3><div class="row"><input id="x-n" placeholder="اسم الصنف" aria-label="اسم الصنف" required style="flex:2 1 180px"><input id="x-u" list="dl-unit" placeholder="الوحدة: كجم، حبة" aria-label="الوحدة" style="flex:1 1 120px"><button class="go">أضفه</button></div></form>
+  </div>
+</section>
+<p id="who" style="padding-bottom:110px"><button class="txt" data-a="role" id="b-role"></button></p>
+</main>
+<div id="bar" hidden><button class="go" data-a="review" id="b-review"></button></div>
+
+<dialog id="d-send" aria-labelledby="ds-t"><div class="dh"><h2 id="ds-t">راجع طلبك</h2><button data-a="close">رجوع</button></div>
+  <div id="ds-l"></div>
+  <form id="fs" class="g" style="margin-top:14px"><label for="s-n">اسمك<input id="s-n" data-k="name" autocomplete="off" required></label><label for="s-m">ملاحظة إذا تحتاج<textarea id="s-m" data-k="msg" rows="2"></textarea></label><label class="chk" for="s-u"><input id="s-u" type="checkbox">مستعجل</label><button class="go" id="b-send" style="min-height:56px;font-size:19px">أرسل الطلب</button></form>
+</dialog>
+<dialog id="d-sup" aria-labelledby="dp-t"><div class="dh"><h2 id="dp-t"></h2><button data-a="close">رجوع</button></div><div id="dp-l"></div>
+  <form id="fo" class="row" style="margin-top:10px"><input id="o-s" list="dl-sup" placeholder="مورد ثاني" aria-label="مورد ثاني" required style="flex:1"><button>اختره</button></form><button class="txt" data-a="skip" style="margin-top:8px">احذف الصنف من القائمة</button></dialog>
+<dialog id="d-price" aria-labelledby="dn-t"><div class="dh"><h2 id="dn-t">سجّل سعرًا</h2><button data-a="close">رجوع</button></div>
+  <form id="fn" class="g"><label for="n-item">الصنف<input id="n-item" data-f="item" list="dl-item" required></label><label for="n-unit" id="l-unit" hidden>صنف جديد. وش وحدته؟<input id="n-unit" data-f="unit" list="dl-unit" placeholder="كجم"></label><label for="n-en" id="l-en" hidden><span id="t-en" style="font-size:15px;color:var(--mute)"></span><input id="n-en" data-f="en" dir="auto"></label><label for="n-sup">المورد<input id="n-sup" data-f="sup" list="dl-sup" required></label><label for="n-amt">السعر بالريال قبل الضريبة<input id="n-amt" data-f="amt" inputmode="decimal" required></label><label for="n-per" id="l-per" hidden>إذا هو سعر كرتون، كم وحدة داخله؟<input id="n-per" data-f="per" inputmode="decimal"></label><div id="verdict" aria-live="polite"></div><button class="go" id="b-save">احفظ السعر</button><button type="button" class="txt" data-a="delprice" id="b-delp" hidden>احذف هذا السعر</button></form></dialog>
+<datalist id="dl-item"></datalist><datalist id="dl-sup"></datalist>
+<datalist id="dl-unit"></datalist>
+<div id="toast" role="status" hidden></div>
+<script>
+// Pure pricing logic: no DOM, no storage. Prices are SAR per unit before VAT.
+// product: {sku,name,unit,cat,prices:{key:{s:supplier,p:price,d:'YYYY-MM-DD',r:invoice ref,t:saved at}}}
+const Core = (() => {
+  const SUSPECT = 3; // cheapest is under a third of another supplier: probably not the same item
+  const order = (a, b) => (a.d || '').localeCompare(b.d || '') || (a.t || 0) - (b.t || 0) || (a.r || '').localeCompare(b.r || '');
+  // Adds `last`: each supplier's latest price, cheapest first.
+  function product(p) {
+    const by = new Map();
+    for (const e of Object.entries(p.prices || {}).map(([k, e]) => ({ ...e, k })).filter(e => e.p > 0 && e.s).sort(order)) by.set(e.s, e);
+    const last = [...by.values()].sort((a, b) => a.p - b.p), best = last[0];
+    return { ...p, last, best, doubt: last.length > 1 && last.at(-1).p > best.p * SUSPECT };
+  }
+  // A price four times the usual (or a quarter of it) is nearly always a carton price or a unit slip.
+  function odd(p, price) {
+    const v = Object.values(p?.prices || {}).map(e => e.p).filter(x => x > 0).sort((a, b) => a - b);
+    if (!v.length || !(price > 0)) return 0;
+    const x = price / v[v.length >> 1];
+    return x >= 4 || x <= 0.25 ? x : 0;
+  }
+  const norm = s => String(s ?? '').trim().toLowerCase().replace(/[\u064b-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ');
+  function num(v) {
+    if (typeof v === 'number') return v;
+    let s = String(v ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/٬/g, ',').replace(/[^\d.,-]/g, '');
+    s = /,\d{1,2}$/.test(s) && !s.includes('.') ? s.replace(/,/g, '.') : s.replace(/,/g, '');
+    return /\d/.test(s) ? parseFloat(s) : NaN;
+  }
+  // One shopping list per supplier from every approved, not yet ordered line.
+  function groups(buy) {
+    const G = new Map();
+    for (const [id, b] of Object.entries(buy).sort((a, b) => (a[1].t || 0) - (b[1].t || 0))) for (const [k, l] of Object.entries(b.lines || {})) {
+      if (l.done || l.skip) continue;
+      const g = G.get(l.sup || '') || G.set(l.sup || '', new Map()).get(l.sup || ''), key = (l.sku || norm(l.name)) + '|' + l.unit;
+      const x = g.get(key) || g.set(key, { key, sku: l.sku, name: l.name, unit: l.unit, price: l.price, qty: 0, refs: [] }).get(key);
+      x.qty = +(x.qty + l.qty).toFixed(3); x.refs.push([id, k]);
+    }
+    return [...G].map(([sup, m]) => ({ sup, lines: [...m.values()] })).sort((a, b) => !a.sup - !b.sup || b.lines.length - a.lines.length);
+  }
+  const hash = s => { let h = 5381; for (const x of norm(s)) h = (h * 33 ^ x.codePointAt(0)) >>> 0; return 's' + h.toString(36); };
+  // Saudi numbers as people write them (05…, 5…, +966…) to the form wa.me needs.
+  function phone(v) { const d = String(v ?? '').replace(/[٠-٩]/g, x => '٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/\D/g, '').replace(/^00/, ''); return /^05\d{8}$/.test(d) ? '966' + d.slice(1) : /^5\d{8}$/.test(d) ? '966' + d : d.length > 9 ? d : ''; }
+  return { product, odd, norm, num, groups, hash, phone };
+})();
+// Names of the items staff can pick. No prices here: this file is public.
+const ITEMS = [{"cat": "خضار وفواكه", "en": "Fresh Pineapple", "name": "أناناس طازج", "sku": "sk-0327", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Sweet Potato", "name": "بطاطا حلوة", "sku": "sk-0363", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Apple", "name": "تفاح", "sku": "sk-0540", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Fresh Raspberry", "name": "توت أحمر طازج", "sku": "inv-73", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Fresh Blueberry", "name": "توت أزرق طازج", "sku": "inv-71", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Fresh Blackberry", "name": "توت أسود طازج", "sku": "inv-72", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Baby Rocket", "name": "جرجير صغير", "sku": "sk-0224", "unit": "عبوة"},
+{"cat": "خضار وفواكه", "en": "Lollo Bianco Lettuce", "name": "خس لولو بيانكو", "sku": "sk-0233", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Fresh Strawberry", "name": "فراولة طازجة", "sku": "inv-75", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Local White Mushroom", "name": "فطر أبيض محلي", "sku": "sk-0299", "unit": "عبوة"},
+{"cat": "خضار وفواكه", "en": "Fresh Kiwi", "name": "كيوي طازج", "sku": "sk-0405", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Fresh Banana", "name": "موز طازج", "sku": "inv-74", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Fresh Mint", "name": "نعناع طازج", "sku": "inv-69", "unit": "ربطة"},
+{"cat": "ألبان وبيض", "en": "Eggs XL", "name": "بيض حجم كبير جدًا", "sku": "inv-53", "unit": "حبة"},
+{"cat": "ألبان وبيض", "en": "Halloumi Cheese", "name": "جبنة حلوم", "sku": "inv-97", "unit": "كجم"},
+{"cat": "ألبان وبيض", "en": "Mascarpone Cheese", "name": "جبنة ماسكاربوني", "sku": "sk-0534", "unit": "كجم"},
+{"cat": "ألبان وبيض", "en": "Fresh Milk", "name": "حليب طازج", "sku": "sk-0300", "unit": "كجم"},
+{"cat": "ألبان وبيض", "en": "Low Fat Milk", "name": "حليب قليل الدسم", "sku": "sk-0303", "unit": "كجم"},
+{"cat": "ألبان وبيض", "en": "Full Fat Whole Milk", "name": "حليب كامل الدسم", "sku": "inv-47", "unit": "كجم"},
+{"cat": "ألبان وبيض", "en": "Greek Yoghurt Plain", "name": "زبادي يوناني سادة", "sku": "sk-0495", "unit": "كجم"},
+{"cat": "ألبان وبيض", "en": "Animal Butter", "name": "زبدة حيوانية", "sku": "inv-14", "unit": "كجم"},
+{"cat": "ألبان وبيض", "en": "Sour Cream", "name": "كريمة حامضة", "sku": "inv-65", "unit": "كجم"},
+{"cat": "ألبان وبيض", "en": "Whipping Cream", "name": "كريمة خفق إيل آند فير", "sku": "sk-0163", "unit": "كجم"},
+{"cat": "ألبان وبيض", "en": "Labna", "name": "لبنة", "sku": "inv-67", "unit": "كجم"},
+{"cat": "شوكولاتة وحلويات وسيروب", "en": "Lady Finger", "name": "بسكويت ليدي فنجر", "sku": "sk-0352", "unit": "كجم"},
+{"cat": "شوكولاتة وحلويات وسيروب", "en": "Raspberry Filling 60%", "name": "حشوة توت أحمر 60%", "sku": "sk-0171", "unit": "كجم"},
+{"cat": "شوكولاتة وحلويات وسيروب", "en": "Blueberry Filling", "name": "حشوة توت أزرق", "sku": "sk-0130", "unit": "كجم"},
+{"cat": "شوكولاتة وحلويات وسيروب", "en": "Monin Pineapple Syrup", "name": "سيروب أناناس مونين", "sku": "sk-0378", "unit": "كجم"},
+{"cat": "شوكولاتة وحلويات وسيروب", "en": "Monin Raspberry Syrup", "name": "سيروب توت أحمر مونين", "sku": "sk-0350", "unit": "كجم"},
+{"cat": "شوكولاتة وحلويات وسيروب", "en": "Milk Chocolate", "name": "شوكولاتة بالحليب", "sku": "inv-8", "unit": "كجم"},
+{"cat": "شوكولاتة وحلويات وسيروب", "en": "White Chocolate", "name": "شوكولاتة بيضاء", "sku": "inv-10", "unit": "كجم"},
+{"cat": "شوكولاتة وحلويات وسيروب", "en": "Dark Chocolate", "name": "شوكولاتة داكنة", "sku": "inv-9", "unit": "كجم"},
+{"cat": "شوكولاتة وحلويات وسيروب", "en": "Pecan Sauce", "name": "صلصة بيكان", "sku": "sk-0135", "unit": "كجم"},
+{"cat": "تغليف ونظافة", "en": "Cash Roll 80*70 m", "name": "رول كاشير 80×70 م", "sku": "sk-0187", "unit": "رول"},
+{"cat": "تغليف ونظافة", "en": "Maxi Roll", "name": "رول ماكسي", "sku": "sk-0180", "unit": "رول"},
+{"cat": "تغليف ونظافة", "en": "Maxi Roll Auto Cut", "name": "رول ماكسي للقص الآلي", "sku": "sk-0301", "unit": "رول"},
+{"cat": "تغليف ونظافة", "en": "Fairy Soap", "name": "سائل غسيل فيري", "sku": "sk-0343", "unit": "زجاجة"},
+{"cat": "تغليف ونظافة", "en": "Black Cutlery Set", "name": "طقم أدوات مائدة أسود", "sku": "sk-0189", "unit": "حبة"},
+{"cat": "تغليف ونظافة", "en": "Burger Box - 6 inch", "name": "علبة برغر 6 بوصات", "sku": "sk-0185", "unit": "حبة"},
+{"cat": "تغليف ونظافة", "en": "Vinyl Gloves Black", "name": "قفازات فينيل سوداء", "sku": "sk-0312", "unit": "عبوة"},
+{"cat": "تغليف ونظافة", "en": "Vinyl Gloves Large", "name": "قفازات فينيل كبيرة", "sku": "sk-0341", "unit": "عبوة"},
+{"cat": "تغليف ونظافة", "en": "Trash Bag 30 Gallon", "name": "كيس نفايات 30 جالون", "sku": "sk-0347", "unit": "عبوة"},
+{"cat": "تغليف ونظافة", "en": "Trash Bag 55 Gallon", "name": "كيس نفايات 55 جالون", "sku": "sk-0332", "unit": "عبوة"},
+{"cat": "تغليف ونظافة", "en": "Blue Towels", "name": "مناشف زرقاء", "sku": "sk-0376", "unit": "رول"},
+{"cat": "تغليف ونظافة", "en": "Cling Film (Jumbo)", "name": "نايلون تغليف جامبو", "sku": "sk-0330", "unit": "رول"},
+{"cat": "خضار وفواكه", "en": "Basil Leaves", "name": "أوراق ريحان", "sku": "sk-0190", "unit": "ربطة"},
+{"cat": "خضار وفواكه", "en": "Eggplant", "name": "باذنجان", "sku": "sk-0238", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Fresh Whole Orange", "name": "برتقال طازج كامل", "sku": "sk-0326", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Garlic", "name": "ثوم", "sku": "inv-89", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Cucumber", "name": "خيار", "sku": "sk-0198", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Fresh Beetroot", "name": "شمندر طازج", "sku": "sk-0228", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Tomato", "name": "طماطم", "sku": "sk-0322", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Red Capsicum", "name": "فلفل رومي أحمر", "sku": "sk-0235", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Green Bell Peppers", "name": "فلفل رومي أخضر", "sku": "sk-0317", "unit": "كجم"},
+{"cat": "خضار وفواكه", "en": "Lemon Whole", "name": "ليمون كامل", "sku": "inv-68", "unit": "كجم"},
+{"cat": "تغليف ونظافة", "en": "Vinyl Gloves Medium", "name": "قفازات فينيل متوسطة", "sku": "sk-0329", "unit": "عبوة"},
+{"cat": "تغليف ونظافة", "en": "Clorox", "name": "كلوركس", "sku": "sk-0366", "unit": "زجاجة"},
+{"cat": "تغليف ونظافة", "en": "Napkin 30x30", "name": "مناديل 30×30", "sku": "sk-0411", "unit": "عبوة"},
+{"cat": "مواد جافة ومشروبات", "en": "Goody Tuna Lite Meat", "name": "تونة قودي خفيفة", "sku": "sk-0197", "unit": "كجم"},
+{"cat": "مواد جافة ومشروبات", "en": "All Purpose Flour", "name": "دقيق متعدد الاستخدامات", "sku": "inv-61", "unit": "كجم"},
+{"cat": "مواد جافة ومشروبات", "en": "Berain Sparkling Water", "name": "مياه بيرين غازية", "sku": "sk-0362", "unit": "زجاجة"},
+{"cat": "مواد جافة ومشروبات", "en": "Berain Still Water", "name": "مياه بيرين غير غازية", "sku": "sk-0296", "unit": "زجاجة"},
+{"cat": "أخرى", "en": "max roll 300 softy GOLD", "name": "مناديل ماكس رول سوفتي جولد 300 متر مضغوط", "sku": "p-my5rm0ziieyu", "unit": "عبوة"},
+{"cat": "أخرى", "en": "Tissue roll auto 150 - 6 * 1 softy", "name": "مناديل رول اتوكات سوفتي تانش 950 جرام شد 6", "sku": "p-my5rm1aepghj", "unit": "عبوة"},
+{"cat": "أخرى", "en": "SET CUTLERY VIP", "name": "مجموعة طعام اسود في اي بي 4*1 كرتون بني PS", "sku": "p-my5rm1uupmuq", "unit": "كرتون"}];
+const Store = (() => {
+  const KEY = 'somo-data', subs = new Map(); let m = new Map();
+  const read = () => { try { m = new Map(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch { m = new Map(); } if (!m.has('catalog/main')) m.set('catalog/main', { items: ITEMS }); };
+  const merge = (a, b) => { const o = { ...a }; for (const k in b) o[k] = b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && o[k] && typeof o[k] === 'object' ? merge(o[k], b[k]) : b[k]; return o; };
+  const snap = c => { const docs = [...m].filter(([p]) => p.startsWith(c + '/')).map(([p, d]) => ({ id: p.slice(c.length + 1), data: () => d })); return { docs, empty: !docs.length, metadata: { fromCache: false } }; };
+  const tell = () => { for (const [c, L] of subs) for (const f of L) f(snap(c)); };
+  function keep(change) { const old = new Map(m); change(); try { localStorage.setItem(KEY, JSON.stringify([...m])); } catch (e) { m = old; throw { code: 'full' }; } tell(); }
+  read(); addEventListener('storage', e => { if (e.key === KEY) { read(); tell(); } }); navigator.storage?.persist?.();
+  return {
+    doc: p => ({ set: async d => keep(() => m.set(p, JSON.parse(JSON.stringify(d)))), update: async d => keep(() => m.set(p, merge(m.get(p) || {}, JSON.parse(JSON.stringify(d))))), delete: async () => keep(() => m.delete(p)) }),
+    collection: c => ({ onSnapshot(f) { subs.has(c) ? subs.get(c).push(f) : subs.set(c, [f]); f(snap(c)); } }),
+    all: () => [...m], load(docs) { try { keep(() => { m = new Map(docs.filter(d => Array.isArray(d) && typeof d[0] === 'string' && d[1] && typeof d[1] === 'object')); if (!m.has('catalog/main')) m.set('catalog/main', { items: ITEMS }); }); return true; } catch { return false; } },
+  };
+})();
+{
+// This copy has no server. Everything is kept in this browser (localStorage), so:
+//   - the kitchen and the bar send their request as a WhatsApp message, and the purchaser pastes it here
+//   - prices live only on the purchaser's own device; none are in these files, which anyone can read
+// To add or rename an item the staff can pick, edit ITEMS below.
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), bd = s => `<bdi>${esc(s)}</bdi>`;
+// Arabic is the stored language (item names, units, categories); English is a display layer over it.
+const tr = (ar, en) => (S.lang === 'en' ? en : ar);
+const MON = { ar: 'يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split(' '), en: 'January February March April May June July August September October November December'.split(' ') };
+const WD = { ar: 'الأحد الاثنين الثلاثاء الأربعاء الخميس الجمعة السبت'.split(' '), en: 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ') };
+const ymd = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const day = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? `${+m[3]} ${MON[S.lang][m[2] - 1]}${m[1] === ymd().slice(0, 4) ? '' : ' ' + m[1]}` : ''; };
+const clock = t => { const d = new Date(t), h = d.getHours(); return `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? tr('ص', 'AM') : tr('م', 'PM')}`; };
+const full = t => { const d = new Date(t), k = ymd(d), y = new Date(); y.setDate(y.getDate() - 1); return `${k === ymd() ? tr('اليوم، ', 'Today, ') : k === ymd(y) ? tr('أمس، ', 'Yesterday, ') : ''}${WD[S.lang][d.getDay()]} ${day(k)}`; };
+const when = t => `${full(t)}${tr('، ', ', ')}${clock(t)}`;
+const nf = (n, d = 2) => new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), pr = n => nf(n, n < 1 ? 3 : 2), qn = n => new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 }).format(n);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6), clone = o => JSON.parse(JSON.stringify(o));
+const SEC = { get kitchen() { return tr('المطبخ', 'Kitchen'); }, get bar() { return tr('البار', 'Bar'); } };
+const ST = { get new() { return tr('ينتظر الموافقة', 'Waiting for approval'); }, get ok() { return tr('تمت الموافقة', 'Approved'); }, get sent() { return tr('انطلب من المورد', 'Ordered'); }, get no() { return tr('ما تمت الموافقة', 'Rejected'); }, get wa() { return tr('أُرسل على الواتساب', 'Sent on WhatsApp'); } };
+const UE = { 'كجم': 'kg', 'جرام': 'g', 'حبة': 'pcs', 'عبوة': 'pack', 'كرتون': 'carton', 'ربطة': 'bunch', 'رول': 'roll', 'زجاجة': 'bottle', 'لتر': 'L' };
+const CAT = { 'خضار وفواكه': 'Fruit & vegetables', 'ألبان وبيض': 'Dairy & eggs', 'شوكولاتة وحلويات وسيروب': 'Chocolate, sweets & syrups', 'تغليف ونظافة': 'Packaging & cleaning', 'مواد جافة ومشروبات': 'Dry goods & drinks', 'أخرى': 'Other' };
+const uo = u => tr(u || '', UE[u] || u || ''), co = c => tr(c, CAT[c] || c), sar = () => tr('ريال', 'SAR');
+const unitIn = v => { const s = String(v || '').trim(), n = s.toLowerCase(); return Object.keys(UE).find(k => UE[k].toLowerCase() === n) || { kilo: 'كجم', gram: 'جرام', piece: 'حبة', pc: 'حبة', each: 'حبة', packet: 'عبوة', box: 'كرتون', liter: 'لتر', litre: 'لتر' }[n] || s; };
+const enOf = l => (l.sku ? X.eo.get(l.sku) : X.items.find(i => Core.norm(i.name) === Core.norm(l.name))?.en) || '';
+const io = i => (S.lang === 'en' && enOf(i)) || i.name; // an item's name in the language on screen
+const two = (typed, other) => (S.lang === 'en' ? { name: other || typed, en: typed } : { name: typed, en: other });
+
+// S is plain JSON: what someone would hate to lose when the page reloads.
+let S = { lang: 'ar', sec: '', name: '', msg: '', urgent: false, cart: {}, extra: [], rq: '', rc: '', pq: '', pc: '', ed: {}, f: {}, open: '', hd: '', hn: 20, tab: 'inv', inv: null, bp: { sup: '', v: {}, add: [] } };
+const newInv = () => ({ sup: '', no: '', d: '', lines: [{}] }); S.inv = newInv();
+const D = { products: {}, requests: {}, buy: {}, catalog: {}, invoices: {}, suppliers: {} }, got = {};
+let db = Store, role = null, X = { prods: [], map: new Map(), buy: {}, en: new Map(), eo: new Map(), sups: [], items: [] }, picking = null, busy = false;
+
+// ---- storage ----
+const chain = {};
+function write(path, data, mode) {
+  if (!db) return Promise.reject({});
+  const go = () => { const r = db.doc(path); return mode === 'delete' ? r.delete() : r[mode](data); };
+  return (chain[path] = (chain[path] || Promise.resolve()).catch(() => {}).then(go).catch(async e => {
+    if (!['unavailable', 'resource_exhausted'].includes(e?.code)) throw e;
+    await new Promise(r => setTimeout(r, 1200 + Math.random() * 800)); return go();
+  }));
+}
+const save = (path, data, mode = 'set') => write(path, data, mode).then(() => true, e => { toast(tr('ما انحفظ. ذاكرة المتصفح ممتلئة أو التصفح خاص.', 'Not saved. The browser storage is full or this is a private window.')); return false; });
+
+// ---- derived ----
+function calc() {
+  const prods = Object.values(D.products).map(Core.product);
+  const items = D.catalog.main?.items || [], map = new Map(prods.map(p => [p.sku, p]));
+  const buy = Object.fromEntries(Object.entries(D.buy).map(([id, b]) => [id, { ...b, lines: Object.fromEntries(Object.entries(b.lines || {}).map(([k, l]) => [k, l.done || l.skip ? l : { ...l, price: map.get(l.sku)?.last.find(e => e.s === l.sup)?.p || l.price }])) }]));
+  X = { prods, map, buy, eo: new Map(items.map(i => [i.sku, i.en || ''])), en: new Map(items.filter(i => i.en).map(i => [Core.norm(i.en), i.sku])), sups: [...new Set([...prods.flatMap(p => p.last.map(e => e.s)), ...Object.values(D.suppliers).map(s => s.name)])].sort((a, b) => a.localeCompare(b)), items };
+}
+const find = v => { const n = Core.norm(v); return n ? X.prods.find(p => Core.norm(p.name) === n || Core.norm(p.sku) === n) || X.map.get(X.en.get(n)) || null : null; };
+const canon = v => X.sups.find(s => Core.norm(s) === Core.norm(v)) || String(v || '').trim();
+
+// ---- drawing ----
+let late = false, down = false;
+const typing = el => { const a = document.activeElement; return a && el.contains(a) && /INPUT|SELECT|TEXTAREA/.test(a.tagName); };
+const fill = (el, html) => { if (typing(el)) late = true; else el.innerHTML = html; };
+const flush = () => { if (!late) return; if (down) return setTimeout(flush, 120); late = false; draw(); };
+const view = () => { const h = location.hash.slice(1); return role !== 'owner' ? 'request' : ['orders', 'prices', 'add', 'request'].includes(h) ? h : 'orders'; };
+function draw() {
+  if (!role) return;
+  const v = view(), n = Object.values(D.requests).filter(r => r.st === 'new').length;
+  $('#wait').hidden = !!got[{ orders: 'requests', prices: 'products', add: 'products', request: 'catalog' }[v]]; $('#nav').hidden = role !== 'owner';
+  $('#n-new').textContent = role === 'owner' && n ? n : ''; document.title = (role === 'owner' && n ? `(${n}) ` : '') + tr('مشتريات سومو', 'SOMO Purchasing');
+  for (const s of $$('section.v')) s.classList.toggle('on', s.id === 'v-' + v && $('#wait').hidden);
+  for (const a of $$('#nav a')) { const on = a.hash === '#' + v; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }
+  if ($('#wait').hidden) ({ orders: drawOrders, prices: drawPrices, add: drawAdd, request: drawRequest })[v]();
+  bar(); $('#who').hidden = role === 'owner' && v !== 'request'; $('#b-role').textContent = role === 'owner' ? tr('هذا جهاز الشيف أو البار؟ أخفِ صفحات المشتريات', 'Is this a kitchen or bar device? Hide the purchasing pages') : tr('أنا مسؤول المشتريات', 'I am the purchasing manager'); $('#b-send').textContent = role === 'owner' ? tr('أرسل الطلب', 'Send request') : tr('أرسله على الواتساب', 'Send on WhatsApp');
+}
+const chips = (el, cats, cur, act) => { el.innerHTML = [['', tr('الكل', 'All')], ...cats.map(c => [c, co(c)])].map(([v, t]) => `<button data-a="${act}" data-v="${esc(v)}" aria-pressed="${v === cur}">${esc(t)}</button>`).join(''); };
+const names = L => L.map(i => `${esc(io(i))} ${bd(qn(i.qty) + ' ' + uo(i.unit))}`).join(tr('، ', ', '));
+
+// ---- owner: requests ----
+function drawOrders() {
+  const all = Object.entries(D.requests).filter(([, r]) => r.st !== 'wa').sort((a, b) => b[1].t - a[1].t), fresh = all.filter(([, r]) => r.st === 'new').reverse(), G = Core.groups(X.buy), old = all.filter(([, r]) => r.st !== 'new'), hist = old.filter(([, r]) => !S.hd || ymd(new Date(r.t)) === S.hd);
+  $('#o-h').textContent = fresh.length > 1 ? tr(`عندك طلبات جديدة: ${fresh.length}`, `You have ${fresh.length} new requests`) : fresh.length ? tr(`وصلك طلب من ${SEC[fresh[0][1].sec]}`, `New request from the ${SEC[fresh[0][1].sec].toLowerCase()}`) : G.length ? tr('باقي ترسل الطلبات للموردين', 'Orders are ready to send to suppliers') : tr('ما فيه طلبات الحين', 'No requests right now');
+  $('#o-how').hidden = !!(fresh.length || G.length); $('#o-cols').classList.toggle('two', !!(fresh.length && G.length));
+  fill($('#o-new'), fresh.length ? `<h3>${tr('راجع ووافق', 'Review and approve')}</h3>${fresh.map(([id, r]) => card(id, r)).join('')}` : ''); $('#o-new').hidden = !fresh.length; for (const [id] of fresh) cardTotal(id);
+  fill($('#o-buy'), G.length ? `<h3>${tr('أرسلها للموردين', 'Send to suppliers')}</h3>${G.length > 1 ? `<div class="tot">${totalBox(total(G.flatMap(g => g.lines)), tr('مجموع الكل', 'Total for all'))}</div>` : ''}${G.map(shop).join('')}` : ''); $('#o-buy').hidden = !G.length;
+  $('#o-old').hidden = !old.length;
+  let last = ''; $('#o-oldl').innerHTML = hist.slice(0, S.hn).map(([id, r]) => { const sum = total(Object.values(X.buy[id]?.lines || {}).filter(l => !l.skip)).t, d = full(r.t), head = d === last ? '' : `<h4>${d}</h4>`, sent = Math.max(0, ...Object.values(D.buy[id]?.lines || {}).map(l => l.done || 0)); last = d;
+    return `${head}<div class="old"><p><b>${SEC[r.sec]}</b> <small>${esc(r.name)} · ${clock(r.t)}</small><br>${names(r.items)}${sum && r.st !== 'no' ? `<br><b class="num">${tr('المجموع', 'Total')} ${bd(nf(sum))} ${sar()}</b>` : ''}${r.st === 'sent' && sent ? `<br><small>${tr('انطلب من المورد', 'Ordered')}: ${when(sent)}</small>` : ''}</p><span class="tag ${r.st === 'no' ? 'r' : r.st === 'sent' ? 'y' : ''}">${ST[r.st]}</span>${r.st === 'no' ? `<button class="txt" data-a="reopen" data-id="${esc(id)}">${tr('رجّعه', 'Restore')}</button>` : ''}</div>`; }).join('') || `<p style="padding-block:16px">${tr('ما فيه طلبات في هذا اليوم.', 'No requests on this day.')}</p>`;
+  $('#o-more').hidden = hist.length <= S.hn; $('#o-all').hidden = !S.hd;
+}
+// Totals use each supplier's last recorded price; lines without one are counted apart, never as zero.
+const VAT = 0.15;
+const total = L => { let t = 0, none = 0; for (const l of L) l.price > 0 && l.qty > 0 ? (t += l.price * l.qty) : none++; return { t, none }; };
+const totalBox = ({ t, none }, label) => `${t ? `<span>${label} <b class="num">${nf(t)}</b> ${sar()}</span><span class="m">${tr('مع ضريبة 15%', 'With 15% VAT')}: ${bd(nf(t * (1 + VAT)))}</span>` : ''}${none ? `<span class="tag r">${tr('أصناف بدون سعر، مو محسوبة', 'Items with no price, not counted')}: ${none}</span>` : ''}`;
+const reqLines = id => { const r = D.requests[id], ed = S.ed[id] || {}; return r.items.map((it, i) => { const e = ed[i] || {}, p = X.map.get(it.sku) || find(it.name), s = e.sup ?? p?.best?.s; return e.off ? null : { qty: Core.num(e.qty ?? it.qty), price: p?.last.find(q => q.s === s)?.p || 0 }; }); };
+function cardTotal(id) { const L = reqLines(id); L.forEach((l, i) => { const e = document.getElementById(`t-${id}-${i}`); if (e) e.textContent = l?.price && l.qty > 0 ? nf(l.price * l.qty) + ' ' + sar() : ''; }); const b = document.getElementById('tt-' + id); if (b) b.innerHTML = totalBox(total(L.filter(Boolean)), tr('مجموع الطلب', 'Request total')); }
+function card(id, r) {
+  const k = esc(id), ed = S.ed[id] || {};
+  return `<article class="card"><header><h3>${SEC[r.sec]}</h3><small>${esc(r.name)} · ${when(r.t)}</small>${r.urgent ? `<span class="tag r">${tr('مستعجل', 'Urgent')}</span>` : ''}</header>${r.msg ? `<p style="margin-bottom:8px">${esc(r.msg)}</p>` : ''}
+  ${r.items.map((it, i) => { const p = X.map.get(it.sku) || find(it.name), e = ed[i] || {}; const s = e.sup ?? p?.best?.s, c = p?.last.find(q => q.s === s); return `<div class="ln${e.off ? ' off' : ''}"><button class="nm" data-a="cmp" data-id="${k}" data-i="${i}"${e.off ? ' disabled' : ''}><span>${esc(io(it))}</span><small>${s ? `${s === p?.best?.s ? tr('الأرخص', 'Cheapest:') : tr('اخترت', 'You chose')} ${bd(s)}${c ? ` ${tr('بسعر', 'at')} ${bd(pr(c.p))}` : ''}` : tr('ما له سعر مسجل', 'No price recorded')}</small><small><u>${p?.last.length > 1 ? tr('قارن الموردين', 'Compare suppliers') : tr('اختر المورد', 'Choose supplier')}</u> <b class="num" id="t-${k}-${i}"></b></small></button>${e.off ? `<button class="txt" data-a="on" data-id="${k}" data-i="${i}">${tr('رجّعه', 'Restore')}</button>` : `<input id="e-${k}-${i}" data-ed="${k}" data-i="${i}" inputmode="decimal" aria-label="${tr('كمية', 'Quantity of')} ${esc(io(it))}" value="${esc(e.qty ?? it.qty)}"><span class="u">${esc(uo(it.unit))}</span><button class="x" data-a="off" data-id="${k}" data-i="${i}" aria-label="${tr('احذف', 'Remove')} ${esc(io(it))}">×</button>`}</div>`; }).join('')}
+  <div class="tot" id="tt-${k}"></div><footer><button class="go main" data-a="approve" data-id="${k}">${tr('موافق', 'Approve')}</button><button data-a="reject" data-id="${k}">${tr('ارفض', 'Reject')}</button></footer></article>`;
+}
+// One message, Arabic first then the same list in English. An item with no English name keeps its Arabic one.
+const msg = g => `السلام عليكم، نحتاج الأصناف التالية:\n${g.lines.map(l => `- ${l.name}: ${qn(l.qty)} ${l.unit || ''}`).join('\n')}\nنرجو تأكيد التوفر، وإرسال الفاتورة الضريبية مع الطلب. شكرًا، سومو\n\nHello, we need the following items:\n${g.lines.map(l => `- ${enOf(l) || l.name}: ${qn(l.qty)} ${UE[l.unit] || l.unit || ''}`).join('\n')}\nPlease confirm availability and send the tax invoice with the order. Thank you, SOMO`;
+const cheaper = (l, sup) => { const b = X.map.get(l.sku)?.best; return b && sup && b.s !== sup && l.price > b.p + 0.004 ? `<small>${tr('الأرخص الآن', 'Cheapest now:')} ${bd(b.s)} ${tr('بسعر', 'at')} ${bd(pr(b.p))}</small>` : ''; };
+function shop(g) {
+  const k = esc(g.sup);
+  const from = [...new Set(g.lines.flatMap(l => l.refs.map(([id]) => id)))].map(id => D.buy[id]).map(b => `${SEC[b.sec]}: ${when(b.t)}`);
+  return `<article class="card"><header><h3>${g.sup ? bd(g.sup) : tr('أصناف بدون مورد', 'Items with no supplier')}</h3></header><p class="m" style="margin-bottom:8px">${from.join('<br>')}</p>
+  ${g.lines.map(l => `<div class="ln"><button class="nm" data-a="swap" data-sup="${k}" data-key="${esc(l.key)}"><span>${esc(io(l))}</span>${cheaper(l, g.sup)}${X.map.get(l.sku)?.doubt ? `<small>${tr('فرق السعر كبير بين الموردين. تأكد أنه نفس النوع.', 'Big price gap between suppliers. Make sure it is the same item.')}</small>` : ''}</button><span class="num" style="text-align:end">${bd(qn(l.qty) + ' ' + uo(l.unit))}${l.price > 0 ? `<small>${bd(nf(l.price * l.qty))} ${sar()}</small>` : ''}</span><button class="txt" data-a="swap" data-sup="${k}" data-key="${esc(l.key)}">${g.sup ? tr('غيّر المورد', 'Change') : tr('اختر المورد', 'Choose supplier')}</button></div>`).join('')}
+  <div class="tot">${totalBox(total(g.lines), tr('المجموع', 'Total'))}</div>${g.sup ? `<footer><a class="btn lem main" target="_blank" rel="noopener" href="https://wa.me/${Core.phone(D.suppliers[Core.hash(g.sup)]?.phone)}?text=${encodeURIComponent(msg(g))}">${tr('أرسل واتساب', 'WhatsApp')}</a><button data-a="copy" data-sup="${k}">${tr('انسخ', 'Copy')}</button><button class="go" data-a="done" data-sup="${k}">${tr('تم الطلب', 'Mark ordered')}</button></footer>` : ''}</article>`;
+}
+async function approve(id) {
+  const r = D.requests[id], ed = S.ed[id] || {}; if (!r || busy) return;
+  const items = [], own = []; for (const [i, it] of r.items.entries()) { const e = ed[i] || {}; if (e.off) continue; const q = Core.num(e.qty ?? it.qty); if (!(q > 0)) { $(`#e-${id}-${i}`)?.focus(); return toast(tr(`اكتب كمية ${io(it)}.`, `Enter a quantity for ${io(it)}.`)); } items.push({ ...it, qty: q }); own.push(e); }
+  if (!items.length) return toast(tr('حذفت كل الأصناف. إذا ما تبيه اضغط ارفض.', 'You removed every item. If you do not want this request, press Reject.'));
+  busy = true; const lines = {}; items.forEach((it, i) => { const p = X.map.get(it.sku) || find(it.name), s = own[i].sup ?? p?.best?.s ?? ''; lines['l' + i] = { sku: p?.sku || '', name: it.name, unit: it.unit || '', qty: it.qty, sup: s, price: p?.last.find(q => q.s === s)?.p || 0 }; });
+  const before = clone(r), ok = await save('buy/' + id, { sec: r.sec, t: r.t, lines }) && await save('requests/' + id, { st: 'ok', items }, 'update'); busy = false;
+  if (ok) { delete S.ed[id]; toast(tr('تمت الموافقة. أرسله للموردين.', 'Approved. Now send it to the suppliers.'), tr('تراجع', 'Undo'), async () => { await save('requests/' + id, before); save('buy/' + id, null, 'delete'); }); }
+}
+// Marks lines and closes a request once none of its lines is waiting.
+async function settle(refs, change) {
+  const patch = typeof change === 'function' ? change : () => change;
+  const by = new Map(); for (const [id, k] of refs) by.has(id) ? by.get(id).push(k) : by.set(id, [k]);
+  let ok = true;
+  for (const [id, ks] of by) { const b = clone(D.buy[id]), P = Object.fromEntries(ks.map(k => [k, patch(id, k)])); for (const k of ks) Object.assign(b.lines[k], P[k]);
+    ok = await save('buy/' + id, { lines: P }, 'update') && ok;
+    const L = Object.values(b.lines), st = L.every(l => l.done || l.skip) ? 'sent' : 'ok'; if (ok && D.requests[id] && D.requests[id].st !== st) ok = await save('requests/' + id, { st }, 'update'); }
+  return ok;
+}
+const group = s => Core.groups(X.buy).find(g => g.sup === s);
+
+// A pasted WhatsApp request: the first line says who, each item is "- name: quantity unit".
+function parse(t) {
+  const L = String(t).split(/\r?\n/).map(l => l.replace(/[\u200e\u200f\u2066-\u2069]/g, '').trim()), head = /(?:طلب|Request from the)\s+(المطبخ|البار|Kitchen|Bar)(?:\s*[-–—]\s*(.*))?$/i, r = { sec: '', name: '', msg: '', urgent: false, items: [] };
+  for (const l of L) { let m; if ((m = head.exec(l))) { r.sec = /البار|bar/i.test(m[1]) ? 'bar' : 'kitchen'; r.name = (m[2] || '').trim(); }
+    else if ((m = /^[-•*]\s*(.+?)\s*[:：]\s*([\d٠-٩.,٫]+)\s*(.*)$/.exec(l))) { const q = Core.num(m[2]), p = find(m[1]) || X.items.find(i => Core.norm(i.name) === Core.norm(m[1])); if (q > 0) r.items.push({ sku: p?.sku || '', name: p?.name || m[1], unit: unitIn(m[3]) || p?.unit || 'حبة', qty: q }); }
+    else if ((m = /^ملاحظة\s*:\s*(.+)$/.exec(l))) r.msg = m[1]; else if (/^مستعجل$/.test(l)) r.urgent = true; }
+  return r;
+}
+async function pasted() {
+  const r = parse($('#w-t').value); if (!r.items.length) return toast(tr('ما لقينا أصنافًا في الرسالة. انسخها كاملة من الواتساب.', 'No items found. Copy the whole message from WhatsApp.'));
+  if (await save('requests/r' + uid(), { ...r, sec: r.sec || 'kitchen', t: Date.now(), st: 'new' })) { $('#w-t').value = ''; $('#w-t').blur(); toast(tr('انضاف الطلب. راجعه ووافق عليه.', 'Request added. Review it and approve.')); }
+}
+
+// ---- owner: prices ----
+function drawPrices() {
+  chips($('#p-cats'), [...new Set(X.prods.map(p => p.cat).filter(Boolean))], S.pc, 'pcat');
+  const q = Core.norm(S.pq), L = X.prods.filter(p => p.best && (!S.pc || p.cat === S.pc) && (!q || Core.norm(p.name + ' ' + enOf(p) + ' ' + p.sku + ' ' + p.last.map(e => e.s).join(' ')).includes(q))).sort((a, b) => io(a).localeCompare(io(b), S.lang));
+  $('#p-list').innerHTML = L.map(p => `<details class="pr" data-sku="${esc(p.sku)}"${S.open === p.sku ? ' open' : ''}><summary><div><b>${esc(io(p))}</b><small>${bd(p.best.s)} · ${day(p.best.d)}</small></div><span class="pt num">${pr(p.best.p)}</span></summary><div class="alt">
+    ${p.doubt ? `<p class="tag r" style="margin-bottom:6px">${tr('الفرق كبير. تأكد أنه نفس النوع والوزن.', 'Big gap. Make sure it is the same type and weight.')}</p>` : ''}
+    ${p.last.map((e, i) => `<div class="ln"><div>${bd(e.s)}<small>${i ? `${tr(`أغلى بـ ${bd(pr(e.p - p.best.p))} ريال`, `${bd(pr(e.p - p.best.p))} SAR more`)} · ` : `${tr('الأرخص لكل', 'Cheapest, per')} ${esc(uo(p.unit))} · `}${day(e.d)}</small></div><span class="num">${pr(e.p)}</span><button class="txt" data-a="price" data-s="${esc(p.sku)}" data-key="${esc(e.k)}">${tr('عدّل', 'Edit')}</button></div>`).join('')}
+    <button data-a="price" data-s="${esc(p.sku)}" style="margin-top:8px">${tr('سجّل سعرًا لهذا الصنف', 'Add a price for this item')}</button></div></details>`).join('') || `<p style="padding-block:24px">${X.prods.length ? tr('ما لقينا هذا الصنف. تقدر تسجّل سعره من الزر فوق.', 'No such item. You can add its price with the button above.') : tr('ما فيه أسعار في هذا الجهاز. حمّل ملف البيانات من صفحة إضافة، أو سجّل سعرًا جديدًا.', 'No prices on this device. Load your data file from the Add page, or add a new price.')}</p>`;
+}
+function lists() {
+  $('#dl-item').innerHTML = X.prods.map(p => `<option>${esc(io(p))}</option>`).join(''); $('#dl-unit').innerHTML = Object.keys(UE).map(u => `<option>${esc(uo(u))}</option>`).join('');
+  $('#dl-sup').innerHTML = X.sups.map(s => `<option>${esc(s)}</option>`).join('');
+}
+function openPrice(sku, key) {
+  const p = X.map.get(sku), e = key && p?.prices[key]; S.f = e ? { sku, key, item: io(p), sup: e.s, amt: String(e.p) } : p ? { item: io(p) } : S.f.key ? {} : S.f;
+  S.f.on = 1; showPrice(); $(e ? '#n-amt' : p ? '#n-sup' : '#n-item').focus();
+}
+function showPrice() { for (const i of $$('[data-f]')) i.value = S.f[i.dataset.f] || ''; $('#n-item').disabled = $('#n-sup').disabled = !!S.f.key; $('#b-delp').hidden = !S.f.key; $('#dn-t').textContent = S.f.key ? tr('عدّل السعر', 'Edit price') : tr('سجّل سعرًا', 'Add a price'); verdict(); if (!$('#d-price').open) $('#d-price').showModal(); }
+const unitPrice = () => Core.num(S.f.amt) / (Core.num(S.f.per) > 0 ? Core.num(S.f.per) : 1);
+function verdict() {
+  const f = S.f, p = f.key ? X.map.get(f.sku) : find(f.item), u = unitPrice(), raw = Core.num(f.amt), v = $('#verdict'), s = canon(f.sup), o = p?.last.filter(e => e.s !== s) || []; let c = '', t = '';
+  $('#l-unit').hidden = !!p || !(f.item || '').trim(); $('#l-en').hidden = !(f.item || '').trim() || !!(p && enOf(p)); $('#t-en').textContent = S.lang === 'en' && !p ? 'Name in Arabic (for the supplier message)' : tr('اسمه بالإنجليزي (لرسالة المورد)', 'Name in English (for the supplier message)'); $('#l-per').hidden = !(p && (Core.odd(p, raw) || f.per)); f.odd = p ? Core.odd(p, u) : 0;
+  if (p && u > 0) { const per = Core.num(f.per) > 1 ? tr(`سعر الوحدة ${pr(u)}. `, `Unit price ${pr(u)}. `) : '';
+    if (f.odd) { c = 'r'; t = per + (f.odd > 1 ? tr('السعر أعلى بكثير من المعتاد. هل هو سعر كرتون؟', 'Much higher than usual. Is it a carton price?') : tr('السعر أقل بكثير من المعتاد. تأكد منه.', 'Much lower than usual. Please check it.')); }
+    else if (o[0] && u <= o[0].p) { c = 'y'; t = per + tr(`هذا أرخص مورد لـ${io(p)}.`, `This is the cheapest supplier for ${io(p)}.`); }
+    else if (o[0]) { c = 'r'; t = per + tr(`فيه أرخص: ${o[0].s} بسعر ${pr(o[0].p)}.`, `Cheaper elsewhere: ${o[0].s} at ${pr(o[0].p)}.`); } }
+  v.className = c; v.textContent = t; $('#b-save').textContent = f.odd ? tr('السعر صحيح، احفظه', 'Price is correct, save it') : tr('احفظ السعر', 'Save price');
+}
+async function savePrice() {
+  const f = S.f, u = unitPrice(), s = canon(f.sup), name = (f.item || '').trim(); if (!(u > 0)) { $('#n-amt').focus(); return toast(tr('اكتب السعر رقمًا.', 'Enter the price as a number.')); } if (!s || !name || busy) return; busy = true;
+  const p = f.key ? X.map.get(f.sku) : find(name), old = f.key ? p.prices[f.key] : null, e = { s, p: +u.toFixed(6), d: old?.d || ymd(), r: old?.r || '', t: Date.now() }; let ok, sku = p?.sku;
+  if (p) ok = await save('products/' + sku, { prices: { [f.key || 'k' + uid()]: e } }, 'update');
+  else { sku = 'p-' + uid(); const n = { sku, ...two(name, (f.en || '').trim()), unit: unitIn(f.unit) || 'حبة', cat: 'أخرى' }; ok = await save('products/' + sku, { ...n, prices: { ['k' + uid()]: e } }) && await save('catalog/main', { items: [...X.items, n] }); }
+  if (ok && p && (f.en || '').trim() && !enOf(p)) ok = await save('catalog/main', { items: X.items.map(i => (i.sku === sku ? { ...i, en: f.en.trim() } : i)) });
+  busy = false; if (ok) { S.f = {}; S.open = sku; $('#d-price').close(); toast(tr(`انحفظ سعر ${name}.`, `Saved the price of ${name}.`)); draw(); }
+}
+
+// ---- owner: add ----
+function drawAdd() {
+  for (const b of $$('.seg button')) b.setAttribute('aria-pressed', b.dataset.v === S.tab);
+  for (const t of ['inv', 'bp', 'sup']) $('#t-' + t).hidden = S.tab !== t;
+  ({ inv: drawInv, bp: drawBp, sup: drawSup })[S.tab]();
+}
+// What a new price means next to the supplier's last one and the cheapest other supplier.
+function hint(p, sup, u, d2) {
+  if (!(u > 0)) return ['', '']; if (!p) return ['', tr('صنف جديد، بينضاف للقائمة.', 'New item, it will be added to the list.')];
+  if (Core.odd(p, u)) return ['r', u > p.best.p ? tr('بعيد عن السعر المعتاد. هل هو سعر كرتون؟', 'Far from the usual price. Is it a carton price?') : tr('بعيد عن السعر المعتاد. تأكد منه.', 'Far from the usual price. Please check it.')];
+  const s = canon(sup), was = p.last.find(e => e.s === s), o = p.last.find(e => e.s !== s), d = was ? u - was.p : 0;
+  if (was && d2 && was.d > d2) return ['', tr(`تاريخ الفاتورة أقدم من آخر سعر (${day(was.d)})، فالسعر الحالي ${pr(was.p)} ما بيتغيّر.`, `This invoice is older than the last price (${day(was.d)}), so the current ${pr(was.p)} will not change.`)];
+  const t = !was ? tr('أول سعر من هذا المورد', 'First price from this supplier') : Math.abs(d) < 0.005 ? tr('نفس آخر سعر', 'Same as the last price') : `${d > 0 ? tr('زاد', 'Up') : tr('نزل', 'Down')} ${nf(Math.abs(d), Math.abs(d) < 0.01 ? 3 : 2)} ${tr('عن آخر سعر', 'from the last price')} (${pr(was.p)})`;
+  return [d >= 0.005 ? 'r' : '', `${t}.${o && u > o.p + 0.004 ? tr(` الأرخص ${o.s} بسعر ${pr(o.p)}.`, ` Cheapest: ${o.s} at ${pr(o.p)}.`) : ''}`];
+}
+const per = l => (Core.num(l.per) > 1 ? Core.num(l.per) : 1), used = l => !!((l.item || '').trim() || l.qty || l.price);
+function drawInv() {
+  for (const e of $$('[data-inv]')) if (document.activeElement !== e) e.value = S.inv[e.dataset.inv] || '';
+  if (!typing($('#i-lines'))) $('#i-lines').innerHTML = S.inv.lines.map((l, i) => `<div class="il" data-il="${i}"><div class="r1"><input id="l-item-${i}" data-lv="item" list="dl-item" placeholder="${tr('الصنف', 'Item')}" aria-label="${tr('الصنف', 'Item')}" value="${esc(l.item)}"><input id="l-qty-${i}" data-lv="qty" inputmode="decimal" placeholder="${tr('الكمية', 'Quantity')}" aria-label="${tr('الكمية', 'Quantity')}" value="${esc(l.qty)}"><input id="l-price-${i}" data-lv="price" inputmode="decimal" placeholder="${tr('السعر', 'Price')}" aria-label="${tr('السعر', 'Price')}" value="${esc(l.price)}"><button type="button" class="x" data-a="idel" data-i="${i}" aria-label="${tr('احذف السطر', 'Remove line')}">×</button></div>
+    <div class="r2"><label for="l-per-${i}" data-x="per" hidden>${tr('كم وحدة في الكرتون؟', 'How many units in the carton?')}<input id="l-per-${i}" data-lv="per" inputmode="decimal" value="${esc(l.per)}"></label><label for="l-unit-${i}" data-x="new" hidden>${tr('وحدة الصنف الجديد', 'Unit of the new item')}<input id="l-unit-${i}" data-lv="unit" list="dl-unit" placeholder="${uo('كجم')}" value="${esc(l.unit)}"></label><label for="l-en-${i}" data-x="new" hidden>${tr('اسمه بالإنجليزي', 'Its name in Arabic')}<input id="l-en-${i}" data-lv="en" dir="auto" value="${esc(l.en)}"></label></div><p class="hint" data-x="hint"></p></div>`).join('');
+  hints(); const L = Object.entries(D.invoices).sort((a, b) => b[1].t - a[1].t); $('#i-rec').hidden = !L.length;
+  $('#i-recl').innerHTML = L.slice(0, 40).map(([id, v]) => `<details><summary><div><b>${bd(v.sup)}</b><small>${v.no ? `${tr('فاتورة', 'Invoice')} ${bd(v.no)} · ` : ''}${day(v.d)}</small></div><span class="num">${nf(v.sum)} ${sar()}</span></summary>${v.lines.map(l => `<div class="ln"><div>${esc(io(l))}<small>${bd(qn(l.qty) + ' ' + uo(l.unit))} × ${bd(pr(l.price))}</small></div><span class="num">${nf(l.qty * l.price)}</span></div>`).join('')}<button class="txt" data-a="vdel" data-id="${esc(id)}">${tr('احذف الفاتورة وأسعارها', 'Delete this invoice and its prices')}</button></details>`).join('');
+}
+// The existing item whose name shares most words with what was typed, so its price is updated instead of a twin being created.
+function close(v) {
+  const W = s => Core.norm(s).split(/[\s\-_/,.]+/).map(w => w.replace(/^ال(?=..)/, '')).filter(w => w.length > 1), t = W(v); let best = null, top = 0;
+  for (const p of X.prods) for (const n of [p.name, enOf(p)]) { const w = W(n); if (!w.length || !t.length) continue; const hit = t.filter(x => w.some(y => y === x || (x.length > 3 && y.startsWith(x)) || (y.length > 3 && x.startsWith(y)))).length, s = 2 * hit / (t.length + w.length); if (s > top) { top = s; best = p; } }
+  return top >= 0.5 ? best : null;
+}
+function hints() {
+  let t = 0; for (const el of $$('.il')) { const l = S.inv.lines[el.dataset.il]; if (!l) continue; const p = find(l.item), raw = Core.num(l.price), u = raw / per(l), q = Core.num(l.qty), isNew = !p && !!(l.item || '').trim();
+    if (q > 0 && raw > 0) t += q * raw; const [c, x] = hint(p, S.inv.sup, (l.item || '').trim() ? u : 0, S.inv.d), near = isNew && (l.item || '').trim().length > 2 ? close(l.item) : null, hEl = $('[data-x=hint]', el); hEl.className = 'hint ' + c; hEl.textContent = (per(l) > 1 && u > 0 ? tr(`سعر الوحدة ${pr(u)}. `, `Unit price ${pr(u)}. `) : '') + x; if (near) { const b = document.createElement('button'); b.type = 'button'; b.className = 'txt'; b.dataset.a = 'near'; b.dataset.i = el.dataset.il; b.dataset.v = io(near); b.textContent = tr(`تقصد ${io(near)}؟`, `Did you mean ${io(near)}?`); hEl.append(' ', b); }
+    $('[data-x=per]', el).hidden = !((p && Core.odd(p, raw)) || l.per); for (const n of $$('[data-x=new]', el)) n.hidden = !isNew; }
+  const w = S.inv.want; $('#i-tot').innerHTML = t ? `<span><b class="num">${nf(t)}</b> ${tr('ريال قبل الضريبة', 'SAR before VAT')}</span><span class="m">${tr('مع الضريبة 15%', 'With 15% VAT')}: ${bd(nf(t * (1 + VAT)))}</span>${w > 0 && Math.abs(w - t) > Math.max(0.5, w * 0.01) ? `<span class="tag r">${tr(`مجموع الصورة ${bd(nf(w))}. راجع الأصناف والأسعار.`, `The photo says ${bd(nf(w))}. Check the items and prices.`)}</span>` : ''}` : '';
+}
+// Adds prices (creating items that do not exist yet) and returns the keys it wrote, for undo.
+async function addPrices(rows, sup, d, ref) {
+  const made = [], fresh = [], t = Date.now();
+  for (const r of rows) { const k = 'k' + uid(), e = { s: sup, p: +r.price.toFixed(6), d, r: ref, t }; let p = X.map.get(r.sku) || find(r.name) || fresh.find(n => Core.norm(n.name) === Core.norm(r.name)), ok;
+    if (p) ok = await save('products/' + p.sku, { prices: { [k]: e } }, 'update'); else { p = { sku: 'p-' + uid(), name: r.name, unit: r.unit || 'حبة', cat: 'أخرى', en: r.en || '' }; ok = await save('products/' + p.sku, { ...p, prices: { [k]: e } }); if (ok) fresh.push(p); }
+    if (!ok) return { made, ok: false }; made.push([p.sku, k]); r.sku = p.sku; r.key = k; r.unit = p.unit; }
+  return { made, ok: !fresh.length || await save('catalog/main', { items: [...X.items, ...fresh] }) };
+}
+async function dropPrices(made) { const by = new Map(); for (const [s, k] of made) by.has(s) ? by.get(s).push(k) : by.set(s, [k]); for (const [s, ks] of by) { if (!D.products[s]) continue; const o = clone(D.products[s]); for (const k of ks) delete o.prices[k]; if (!await save('products/' + s, o)) return false; } return true; }
+const oddText = o => tr(`سعر ${io(o)} بعيد عن المعتاد. راجعه، وإذا صحيح اضغط احفظ مرة ثانية.`, `The price of ${io(o)} is far from usual. Check it, and if it is right press Save again.`);
+async function saveInv() {
+  const v = S.inv, sup = canon(v.sup), no = (v.no || '').trim(), L = v.lines.filter(used); if (busy) return; if (!sup) return $('#i-sup').focus(); if (!L.length) return toast(tr('أضف صنفًا واحدًا على الأقل.', 'Add at least one item.'));
+  const bad = v.lines.findIndex(l => used(l) && !((l.item || '').trim() && Core.num(l.qty) > 0 && Core.num(l.price) > 0)); if (bad >= 0) { const l = v.lines[bad]; $(`#l-${!(l.item || '').trim() ? 'item' : !(Core.num(l.qty) > 0) ? 'qty' : 'price'}-${bad}`).focus(); return toast(tr('كمّل الصنف والكمية والسعر في هذا السطر.', 'Fill in the item, quantity and price on this line.')); }
+  const rows = L.map(l => { const p = find(l.item); return { ...(p ? { name: p.name, sku: p.sku } : two(l.item.trim(), (l.en || '').trim())), qty: +(Core.num(l.qty) * per(l)).toFixed(3), price: Core.num(l.price) / per(l), unit: p?.unit || unitIn(l.unit) }; });
+  const dup = no && Object.values(D.invoices).some(i => i.sup === sup && Core.norm(i.no) === Core.norm(no)), odd = rows.find(r => Core.odd(find(r.name), r.price));
+  if ((dup || odd) && !v.ok) { v.ok = 1; return toast(dup ? tr('هذه الفاتورة مسجلة من قبل. إذا متأكد اضغط احفظ مرة ثانية.', 'This invoice is already recorded. If you are sure, press Save again.') : oddText(odd)); }
+  busy = true; $('#b-inv').disabled = true; const id = 'v' + uid(), d = v.d || ymd(), { made, ok } = await addPrices(rows, sup, d, no);
+  const done = ok && await save('invoices/' + id, { sup, no, d, t: Date.now(), sum: +rows.reduce((s, r) => s + r.qty * r.price, 0).toFixed(2), lines: rows.map(({ sku, key, name, unit, qty, price }) => ({ sku, key, name, unit, qty, price: +price.toFixed(6) })) });
+  if (!done) await dropPrices(made); busy = false; $('#b-inv').disabled = false;
+  if (done) { S.inv = newInv(); document.activeElement?.blur?.(); drawInv(); toast(tr('انحفظت الفاتورة وتحدثت الأسعار.', 'Invoice saved and prices updated.'), tr('تراجع', 'Undo'), () => dropInv(id)); }
+}
+async function dropInv(id) { const v = D.invoices[id] && clone(D.invoices[id]); if (!v) return; if (await dropPrices(v.lines.map(l => [l.sku, l.key])) && await save('invoices/' + id, null, 'delete')) toast(tr('انحذفت الفاتورة وأسعارها.', 'Invoice and its prices deleted.')); }
+
+// Several new prices from one supplier at once.
+const bpRows = () => { const s = S.bp.sup; return X.prods.filter(p => p.last.some(e => e.s === s) || S.bp.add.includes(p.sku)).sort((a, b) => io(a).localeCompare(io(b), S.lang)); };
+function drawBp() {
+  $('#b-sup').innerHTML = `<option value="">${tr('اختر', 'Choose')}</option>` + X.sups.map(s => `<option${s === S.bp.sup ? ' selected' : ''}>${esc(s)}</option>`).join(''); $('#b-body').hidden = !S.bp.sup;
+  fill($('#b-list'), bpRows().map(p => { const e = p.last.find(e => e.s === S.bp.sup); return `<div class="bp" data-bp="${esc(p.sku)}"><div><b>${esc(io(p))}</b><br><small>${e ? `${tr('الحالي', 'Now')} ${bd(pr(e.p))} ${tr('لكل', 'per')} ${esc(uo(p.unit))} · ${day(e.d)}` : `${tr('ما له سعر من هذا المورد', 'No price from this supplier')} · ${esc(uo(p.unit))}`}</small></div><input id="bv-${esc(p.sku)}" data-bv="${esc(p.sku)}" inputmode="decimal" placeholder="${tr('الجديد', 'New')}" aria-label="${tr('السعر الجديد لـ', 'New price for')} ${esc(io(p))}" value="${esc(S.bp.v[p.sku])}"><p class="hint"></p></div>`; }).join('') || `<p class="m">${tr('ما عنده أصناف مسجلة. أضف أول صنف من تحت.', 'This supplier has no items yet. Add the first one below.')}</p>`); bhints();
+}
+function bhints() { let n = 0; for (const el of $$('.bp')) { const k = el.dataset.bp, u = Core.num(S.bp.v[k]), [c, t] = hint(X.map.get(k), S.bp.sup, u), x = $('.hint', el); x.className = 'hint ' + c; x.textContent = t; if (u > 0) n++; } $('#b-bsave').textContent = tr('احفظ الأسعار', 'Save prices') + (n ? ` (${n})` : ''); $('#b-bsave').disabled = !n; }
+async function saveBp() {
+  const rows = bpRows().map(p => ({ sku: p.sku, name: p.name, price: Core.num(S.bp.v[p.sku]) })).filter(r => r.price > 0), odd = rows.find(r => Core.odd(find(r.name), r.price)); if (!rows.length || busy) return;
+  if (odd && !S.bp.ok) { S.bp.ok = 1; return toast(oddText(odd)); }
+  busy = true; $('#b-bsave').disabled = true; const { made, ok } = await addPrices(rows, S.bp.sup, ymd(), ''); busy = false; if (!ok) { await dropPrices(made); return bhints(); }
+  S.bp = { sup: S.bp.sup, v: {}, add: [] }; drawBp(); toast(tr(`تحدثت أسعار ${S.bp.sup}.`, `Prices from ${S.bp.sup} updated.`), tr('تراجع', 'Undo'), () => dropPrices(made).then(ok => ok && toast(tr('رجعت الأسعار مثل ما كانت.', 'Prices are back as they were.'))));
+}
+
+let editing = '';
+function drawSup() {
+  $('#u-list').innerHTML = X.sups.map(s => { const c = D.suppliers[Core.hash(s)] || {}, n = X.prods.filter(p => p.last.some(e => e.s === s)).length; return `<div class="ln"><div>${bd(s)}<small>${[c.phone ? bd(c.phone) : tr('بدون رقم', 'No number'), c.note ? esc(c.note) : '', `${tr('الأصناف', 'Items')}: ${n}`].filter(Boolean).join(' · ')}</small></div><button class="txt" data-a="uedit" data-v="${esc(s)}">${c.phone ? tr('عدّل', 'Edit') : tr('أضف رقمه', 'Add number')}</button>${n || !D.suppliers[Core.hash(s)] ? '' : `<button class="txt" data-a="udel" data-v="${esc(s)}">${tr('احذف', 'Delete')}</button>`}</div>`; }).join('');
+}
+function supForm(s) { editing = s; const c = D.suppliers[Core.hash(s)] || {}; $('#u-n').value = s; $('#u-n').disabled = !!s; $('#u-p').value = c.phone || ''; $('#u-t').value = c.note || ''; $('#u-x').hidden = !s; supBtn(); }
+function supBtn() { $('#b-u').textContent = editing ? tr('احفظ التعديل', 'Save changes') : tr('احفظ المورد', 'Save supplier'); }
+async function saveSup() {
+  const name = editing || $('#u-n').value.trim(), ph = $('#u-p').value.trim(); if (!name || busy) return; if (!editing && X.sups.some(s => Core.norm(s) === Core.norm(name))) return toast(tr('هذا المورد موجود. تقدر تعدّل بياناته من القائمة تحت.', 'This supplier already exists. You can edit it in the list below.')); if (ph && !Core.phone(ph)) { $('#u-p').focus(); return toast(tr('رقم الجوال ناقص. اكتبه مثل 05xxxxxxxx.', 'The phone number is incomplete. Write it like 05xxxxxxxx.')); }
+  busy = true; const ok = await save('suppliers/' + Core.hash(name), { name, phone: ph, note: $('#u-t').value.trim() }), was = editing; busy = false;
+  if (ok) { supForm(''); was ? toast(tr('انحفظ التعديل.', 'Changes saved.')) : toast(tr(`انضاف ${name}.`, `${name} added.`), tr('أضف أسعاره', 'Add its prices'), () => { S.tab = 'bp'; S.bp = { sup: name, v: {}, add: [] }; drawAdd(); }); }
+}
+
+// ---- staff: request ----
+const lines = () => [...Object.entries(S.cart).map(([k, q]) => { const it = X.items.find(i => i.sku === k); return it && { k, sku: k, name: it.name, unit: it.unit, qty: q }; }).filter(Boolean), ...S.extra.map(x => ({ k: 'x:' + x.id, sku: '', name: x.name, unit: x.unit, qty: x.qty }))];
+const itemRow = (k, name, unit, q) => `<div class="it${q ? ' on' : ''}" data-row="${esc(k)}"><div><b>${esc(name)}</b><small>${esc(uo(unit))}</small></div><div class="qt"><button data-a="dec" data-s="${esc(k)}" aria-label="${tr('نقّص', 'Less')} ${esc(name)}">−</button><input data-q="${esc(k)}" id="q-${esc(k)}" inputmode="decimal" aria-label="${tr('كمية', 'Quantity of')} ${esc(name)}" value="${q ? esc(q) : ''}"><button data-a="inc" data-s="${esc(k)}" aria-label="${tr('زوّد', 'More')} ${esc(name)}">+</button></div></div>`;
+function drawRequest() {
+  $('#r-who').hidden = !!S.sec; $('#r-main').hidden = !S.sec; if (!S.sec) return;
+  $('#r-h').textContent = tr(`وش تحتاج ل${SEC[S.sec].slice(1)}؟`, `What does the ${SEC[S.sec].toLowerCase()} need?`); const o = S.sec === 'bar' ? 'kitchen' : 'bar'; $('#r-sw').textContent = tr(`أنا من ${SEC[o]}`, `I'm from the ${SEC[o].toLowerCase()}`); $('#r-sw').dataset.v = o;
+  const mine = Object.entries(D.requests).filter(([, r]) => r.sec === S.sec).sort((a, b) => b[1].t - a[1].t).slice(0, 3);
+  $('#r-last').hidden = !mine.length; $('#r-last').innerHTML = mine.map(([id, r], i) => `<div class="old"><p>${names(r.items)}<br><small>${esc(r.name)} · ${when(r.t)}</small></p><span class="tag ${r.st === 'no' ? 'r' : r.st === 'new' ? '' : 'y'}">${ST[r.st]}</span>${r.st === 'new' ? `<button class="txt" data-a="undo" data-id="${esc(id)}">${tr('اسحبه', 'Withdraw')}</button>` : i === mine.findIndex(m => m[1].st !== 'new') ? `<button class="txt" data-a="again" data-id="${esc(id)}">${tr('كرّره', 'Repeat')}</button>` : ''}</div>`).join('');
+  chips($('#r-cats'), [...new Set(X.items.map(i => i.cat).filter(Boolean))], S.rc, 'rcat'); drawItems();
+}
+function drawItems() {
+  const q = Core.norm(S.rq), L = X.items.filter(i => (!S.rc || i.cat === S.rc) && (!q || Core.norm(i.name + ' ' + (i.en || '')).includes(q))).sort((a, b) => io(a).localeCompare(io(b), S.lang));
+  fill($('#r-list'), S.extra.map(x => itemRow('x:' + x.id, x.name, x.unit, x.qty)).join('') + L.map(i => itemRow(i.sku, io(i), i.unit, S.cart[i.sku])).join('') + (L.length ? '' : `<p style="padding-block:20px">${tr('ما لقيناه. اكتبه في الخانة تحت.', 'Not found. Type it in the box below.')}</p>`));
+}
+function setQty(k, v, fromInput) {
+  const q = v > 0 ? +(+v).toFixed(3) : 0, x = k.startsWith('x:') && S.extra.find(x => 'x:' + x.id === k);
+  if (x) { if (q) x.qty = q; else if (!fromInput) S.extra = S.extra.filter(e => e !== x); } else if (q) S.cart[k] = q; else delete S.cart[k];
+  const row = $$('[data-row]').find(r => r.dataset.row === k); if (row) { if (x && !q && !fromInput) row.remove(); else { row.classList.toggle('on', !!q || !!fromInput); if (!fromInput) $('input', row).value = q || ''; } }
+  keep(); bar();
+}
+function bar() { const n = lines().length, on = view() === 'request' && S.sec && n > 0; $('#bar').hidden = !on; $('#b-review').textContent = `${tr('راجع وأرسل', 'Review and send')} (${n})`; }
+function drawSend() { $('#ds-l').innerHTML = lines().map(l => `<div class="ln"><div>${esc(io(l))}</div><span class="num">${bd(qn(l.qty) + ' ' + uo(l.unit))}</span><button class="x" data-a="rm" data-s="${esc(l.k)}" aria-label="${tr('احذف', 'Remove')} ${esc(io(l))}">×</button></div>`).join(''); }
+const order = r => `طلب ${r.sec === 'bar' ? 'البار' : 'المطبخ'} - ${r.name}\n${r.items.map(l => `- ${l.name}: ${qn(l.qty)} ${l.unit}`).join('\n')}${r.msg ? `\nملاحظة: ${r.msg.replace(/\s+/g, ' ')}` : ''}${r.urgent ? '\nمستعجل' : ''}`;
+function send() {
+  const items = lines().map(({ sku, name, unit, qty }) => ({ sku, name, unit, qty })); if (!items.length) return;
+  const wa = role !== 'owner', r = { sec: S.sec, name: S.name.trim(), msg: S.msg.trim(), urgent: !!S.urgent, t: Date.now(), st: wa ? 'wa' : 'new', items };
+  if (wa) { const u = 'https://wa.me/?text=' + encodeURIComponent(order(r)); if (!window.open(u, '_blank')) location.href = u; } // must run inside the tap, before any await
+  save('requests/r' + uid(), r); Object.assign(S, { cart: {}, extra: [], msg: '', urgent: false, rq: '', rc: '' }); sync(); keep(); $('#d-send').close(); draw(); scrollTo(0, 0);
+  toast(wa ? tr('افتح الواتساب واختر مسؤول المشتريات، ثم اضغط إرسال.', 'In WhatsApp, choose the purchasing manager and press send.') : tr('وصل طلبك. حالته تظهر لك فوق.', 'Request sent. Its status shows at the top.'));
+}
+
+// ---- messages ----
+let tt; function toast(t, act, fn) { const e = $('#toast'); ($('dialog[open]') || document.body).append(e); e.textContent = t; if (act) { const b = document.createElement('button'); b.textContent = act; b.onclick = () => { e.hidden = true; fn(); }; e.append(b); } e.hidden = false; clearTimeout(tt); tt = setTimeout(() => (e.hidden = true), act ? 8000 : 5000); }
+const note = t => { $('#note').hidden = !t; $('#note .w').textContent = t || ''; };
+const keep = () => { try { localStorage.setItem('somo-staff', JSON.stringify({ sec: S.sec, name: S.name, cart: S.cart, extra: S.extra })); } catch {} };
+const sync = () => { for (const e of $$('[data-k]')) e.value = S[e.dataset.k] || ''; $('#s-u').checked = !!S.urgent; };
+
+// ---- language switch ----
+const EN = {
+  "وصلك طلب على الواتساب؟": "Got a request on WhatsApp?", "انسخ الرسالة كاملة والصقها هنا": "Copy the whole message and paste it here", "أضف الطلب": "Add request", "بياناتك محفوظة في هذا الجهاز فقط": "Your data is kept on this device only", "نزّل نسخة كل أسبوع، واسترجعها إذا غيّرت الجهاز أو المتصفح.": "Download a copy every week, and load it if you change device or browser.", "نزّل نسخة": "Download a copy", "حمّل ملف البيانات": "Load a data file", "من جواله، ويوصلك طلبه على الواتساب.": "From their phone, and it reaches you on WhatsApp.", "تلصق الرسالة هنا، وتعدّل على الطلب أو توافق.": "Paste the message here, then edit or approve it.",
+  'مشتريات سومو': 'SOMO Purchasing', 'الصفحات': 'Pages', 'الطلبات': 'Requests', 'الأسعار': 'Prices', 'إضافة': 'Add', 'صفحة الشيف': 'Chef page', 'لحظة، نفتح الصفحة…': 'One moment…',
+  'الشيف أو البار يطلب': 'The chef or bar asks', 'من جواله، يختار الأصناف والكمية.': 'From their phone, they pick items and quantities.', 'أنت توافق': 'You approve', 'يظهر الطلب هنا، تعدّل عليه أو توافق.': 'The request appears here. Edit it or approve it.', 'ترسل للأرخص': 'Send to the cheapest', 'يتقسم على أرخص مورد لكل صنف، ورسالة الواتساب جاهزة.': 'It is split by the cheapest supplier for each item, with a WhatsApp message ready.',
+  'الطلبات السابقة': 'Past requests', 'تاريخ معيّن': 'Pick a date', 'كل الأيام': 'All days', 'اعرض أكثر': 'Show more',
+  'مين الأرخص؟': 'Who is cheapest?', 'الرقم الأصفر هو أقل سعر للوحدة بالريال قبل الضريبة. اضغط على الصنف لترى باقي الموردين.': 'The yellow number is the lowest unit price in SAR before VAT. Tap an item to see the other suppliers.', 'ابحث عن صنف': 'Search for an item', 'سجّل سعرًا جديدًا': 'Add a new price',
+  'وش تبي تضيف؟': 'What do you want to add?', 'نوع الإضافة': 'What to add', 'فاتورة': 'Invoice', 'أسعار مورد': 'Supplier prices', 'مورد جديد': 'New supplier', 'صوّر الفاتورة أو اختر صورتها': 'Photograph the invoice or choose its photo', 'Claude يقرأ الصورة ويعبّي الخانات، وأنت تراجعها قبل الحفظ. الصورة نفسها ما تنحفظ.': 'Claude reads the photo and fills in the fields. You check them before saving. The photo itself is not kept.',
+  'المورد': 'Supplier', 'رقم الفاتورة': 'Invoice number', 'تاريخها (فاضي يعني اليوم)': 'Date (empty means today)', 'الأصناف': 'Items', 'السعر للوحدة قبل الضريبة.': 'Unit price before VAT.', 'أضف صنف': 'Add item', 'احفظ الفاتورة': 'Save invoice', 'الفواتير المسجلة': 'Recorded invoices',
+  'اختر المورد': 'Choose the supplier', 'اكتب السعر الجديد للأصناف اللي تغيّرت فقط، قبل الضريبة. الباقي خله فاضي.': 'Enter the new price only for items that changed, before VAT. Leave the rest empty.', 'صنف ثاني يبيعه هذا المورد': 'Another item from this supplier', 'أضف صنفًا للمورد': 'Add an item to this supplier', 'أضفه': 'Add', 'احفظ الأسعار': 'Save prices',
+  'اسم المورد': 'Supplier name', 'رقم الواتساب': 'WhatsApp number', 'وش يبيع؟': 'What do they sell?', 'مثال: خضار وفواكه': 'Example: fruit and vegetables', 'احفظ المورد': 'Save supplier', 'إلغاء': 'Cancel', 'الموردين عندك': 'Your suppliers',
+  'أنت من المطبخ أو البار؟': 'Are you from the kitchen or the bar?', 'المطبخ': 'Kitchen', 'البار': 'Bar', 'الصنف مو موجود؟ اكتبه هنا': 'Item not listed? Type it here', 'اسم الصنف': 'Item name', 'الوحدة: كجم، حبة': 'Unit: kg, pcs', 'الوحدة': 'Unit',
+  'راجع طلبك': 'Review your request', 'رجوع': 'Back', 'اسمك': 'Your name', 'ملاحظة إذا تحتاج': 'Note, if needed', 'مستعجل': 'Urgent', 'أرسل الطلب': 'Send request', 'مورد ثاني': 'Another supplier', 'اختره': 'Choose', 'احذف الصنف من القائمة': 'Remove this item from the list',
+  'سجّل سعرًا': 'Add a price', 'الصنف': 'Item', 'صنف جديد. وش وحدته؟': 'New item. What is its unit?', 'كجم': 'kg', 'اسمه بالإنجليزي (لرسالة المورد)': 'Name in English (for the supplier message)', 'السعر بالريال قبل الضريبة': 'Price in SAR before VAT', 'إذا هو سعر كرتون، كم وحدة داخله؟': 'If it is a carton price, how many units are inside?', 'احفظ السعر': 'Save price', 'احذف هذا السعر': 'Delete this price',
+};
+const FIX = []; // every fixed Arabic text in the page, with the way to set it
+function collect() {
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) { const s = n.data.trim(), node = n, raw = n.data; if (EN[s] && !/SCRIPT|STYLE|OPTION/.test(n.parentElement.tagName)) FIX.push(() => { node.data = raw.replace(s, tr(s, EN[s])); }); }
+  for (const e of $$('[placeholder],[aria-label]')) for (const k of ['placeholder', 'aria-label']) { const s = e.getAttribute(k); if (EN[s]) FIX.push(() => e.setAttribute(k, tr(s, EN[s]))); }
+}
+function speak() {
+  const r = document.documentElement; r.lang = S.lang; r.dir = tr('rtl', 'ltr'); for (const f of FIX) f();
+  const b = $('#b-lang'); b.textContent = tr('English', 'العربية'); b.lang = tr('en', 'ar'); supBtn(); bhints();
+}
+function setLang(to) {
+  const inv = S.inv.lines.map(l => ({ l, p: find(l.item) })), f = find(S.f.item); const units = [...S.inv.lines, S.f].map(o => [o, unitIn(o.unit)]); S.lang = to;
+  for (const { l, p } of inv) if (p) l.item = io(p); else if (l.en) [l.item, l.en] = [l.en, l.item]; if (f) S.f.item = io(f); for (const [o, u] of units) if (o.unit) o.unit = uo(u);
+  try { localStorage.setItem('somo-lang', to); } catch {} document.activeElement?.blur?.(); late = false; $('#toast').hidden = true; speak(); lists(); draw();
+}
+
+// ---- events ----
+const setEd = (id, i, p) => { ((S.ed[id] ||= {})[i] ||= {}); Object.assign(S.ed[id][i], p); }, edit = (b, p) => setEd(b.dataset.id, b.dataset.i, p);
+function compare(l) {
+  picking = l; const p = X.map.get(l.sku), L = p?.last || [], n = l.qty > 0 ? l.qty : 1, max = L.at(-1)?.p;
+  $('#dp-t').textContent = io(l); $('#o-s').value = '';
+  $('#dp-l').innerHTML = (L.length ? `<p class="m" style="margin-bottom:10px">${tr(`السعر لكل ${esc(p.unit)}، والمجموع لـ ${bd(qn(n) + ' ' + (l.unit || ''))}. اضغط على المورد عشان تختاره.`, `Price per ${esc(uo(p.unit))}, total for ${bd(qn(n) + ' ' + uo(l.unit))}. Tap a supplier to choose it.`)}</p>` : `<p style="margin-bottom:10px">${tr('ما له سعر مسجل. اكتب المورد تحت.', 'No price recorded. Type the supplier below.')}</p>`) + (p?.doubt ? `<p class="tag r" style="margin-bottom:10px">${tr('الفرق كبير. تأكد أنه نفس النوع والوزن.', 'Big gap. Make sure it is the same type and weight.')}</p>` : '')
+    + L.map((e, i) => `<button class="pick${i ? '' : ' y'}${e.s === l.sup ? ' cur' : ''}" style="--w:${(e.p / max * 100).toFixed(1)}%" data-a="take" data-v="${esc(e.s)}" data-p="${e.p}"><span>${bd(e.s)}${e.s === l.sup ? ` <span class="tag">${tr('المختار', 'Chosen')}</span>` : ''}<small>${i ? tr(`أغلى بـ ${bd(pr((e.p - p.best.p) * n))} ريال`, `${bd(pr((e.p - p.best.p) * n))} SAR more`) : tr('الأرخص', 'Cheapest')} · ${tr('سعر', 'price from')} ${day(e.d)}</small></span><span class="num">${pr(e.p)}<small>${tr('المجموع', 'Total')} ${bd(nf(e.p * n))}</small></span></button>`).join('');
+  if (!$('#d-sup').open) $('#d-sup').showModal();
+}
+function pick(sup, price) { const l = picking; $('#d-sup').close(); if (l.req) { setEd(l.req, l.i, { sup }); drawOrders(); } else settle(l.refs, { sup, price }); }
+function backup() {
+  const b = new Blob([JSON.stringify({ app: 'somo', v: 1, at: new Date().toISOString(), docs: Store.all() })], { type: 'application/json' }), l = document.createElement('a');
+  l.href = URL.createObjectURL(b); l.download = `somo-data-${ymd()}.json`; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 5000);
+}
+async function restore(f) {
+  $('#bk-f').value = ''; let o; try { o = JSON.parse(await f.text()); } catch {}
+  if (o?.app !== 'somo' || !Array.isArray(o.docs)) return toast(tr('هذا مو ملف بيانات سومو.', 'This is not a SOMO data file.'));
+  const old = Store.all(); if (Store.load(o.docs)) toast(tr('تحمّلت البيانات.', 'Data loaded.'), old.length ? tr('تراجع', 'Undo') : '', () => Store.load(old));
+}
+const act = {
+  bsaveall: backup, role: () => { role = role === 'owner' ? 'staff' : 'owner'; localStorage.setItem('somo-role', role); location.hash = role === 'owner' ? 'orders' : 'request'; draw(); scrollTo(0, 0); },
+  lang: () => setLang(tr('en', 'ar')),
+  close: b => b.closest('dialog').close(),
+  sec: b => { S.sec = b.dataset.v; keep(); draw(); scrollTo(0, 0); },
+  rcat: b => { S.rc = b.dataset.v; drawRequest(); }, pcat: b => { S.pc = b.dataset.v; drawPrices(); },
+  inc: b => { const k = b.dataset.s, x = S.extra.find(x => 'x:' + x.id === k); setQty(k, (x ? x.qty : S.cart[k] || 0) + 1); }, dec: b => { const k = b.dataset.s, x = S.extra.find(x => 'x:' + x.id === k); setQty(k, (x ? x.qty : S.cart[k] || 0) - 1); },
+  review: () => { drawSend(); sync(); $('#d-send').showModal(); }, rm: b => { setQty(b.dataset.s, 0); lines().length ? drawSend() : $('#d-send').close(); },
+  undo: b => { const id = b.dataset.id, r = clone(D.requests[id]); save('requests/' + id, null, 'delete').then(ok => ok && toast(tr('انسحب الطلب.', 'Request withdrawn.'), tr('تراجع', 'Undo'), () => save('requests/' + id, r))); },
+  again: b => { for (const it of D.requests[b.dataset.id].items) if (X.items.some(i => i.sku === it.sku)) S.cart[it.sku] = it.qty; else if (!S.extra.some(x => x.name === it.name)) S.extra.push({ id: uid(), name: it.name, unit: it.unit, qty: it.qty }); keep(); draw(); act.review(); },
+  hmore: () => { S.hn += 20; drawOrders(); }, hall: () => { S.hd = ''; sync(); drawOrders(); },
+  off: b => { edit(b, { off: 1 }); drawOrders(); }, on: b => { edit(b, { off: 0 }); drawOrders(); },
+  approve: b => approve(b.dataset.id), reject: b => { const id = b.dataset.id; save('requests/' + id, { st: 'no' }, 'update').then(ok => ok && toast(tr('انرفض الطلب.', 'Request rejected.'), tr('تراجع', 'Undo'), () => save('requests/' + id, { st: 'new' }, 'update'))); }, reopen: b => save('requests/' + b.dataset.id, { st: 'new' }, 'update'),
+  copy: async b => { try { await navigator.clipboard.writeText(msg(group(b.dataset.sup))); toast(tr('انسخت الرسالة.', 'Message copied.')); } catch { toast(tr('المتصفح منع النسخ. جرّب زر الواتساب.', 'The browser blocked copying. Try the WhatsApp button.')); } },
+  done: b => { const g = group(b.dataset.sup); if (!g || busy) return; busy = true; const refs = g.lines.flatMap(l => l.refs); settle(refs, (id, k) => ({ done: Date.now(), price: X.buy[id].lines[k].price || 0 })).then(ok => { busy = false; if (ok) toast(tr(`تم. انطلب من ${g.sup}.`, `Done. Ordered from ${g.sup}.`), tr('تراجع', 'Undo'), () => settle(refs, { done: 0 })); }); },
+  cmp: b => { const { id, i } = b.dataset, it = D.requests[id].items[i], p = X.map.get(it.sku) || find(it.name), e = S.ed[id]?.[i] || {}; compare({ req: id, i, sku: p?.sku, name: it.name, unit: it.unit, qty: Core.num(e.qty ?? it.qty), sup: e.sup ?? p?.best?.s }); },
+  swap: b => { const l = group(b.dataset.sup)?.lines.find(l => l.key === b.dataset.key); if (l) compare({ ...l, sup: b.dataset.sup }); },
+  take: b => pick(b.dataset.v, +b.dataset.p || 0),
+  skip: () => { const l = picking; $('#d-sup').close(); if (l.req) { setEd(l.req, l.i, { off: 1 }); return drawOrders(); } settle(l.refs, { skip: 1 }).then(ok => ok && toast(tr(`انحذف ${io(l)}.`, `${io(l)} removed.`), tr('تراجع', 'Undo'), () => settle(l.refs, { skip: 0 }))); },
+  tab: b => { S.tab = b.dataset.v; drawAdd(); }, iadd: () => { S.inv.lines.push({}); drawInv(); $(`#l-item-${S.inv.lines.length - 1}`).focus(); },
+  idel: b => { const i = +b.dataset.i, [l] = S.inv.lines.splice(i, 1); if (!S.inv.lines.length) S.inv.lines.push({}); drawInv(); if (used(l)) toast(tr('انحذف السطر.', 'Line removed.'), tr('تراجع', 'Undo'), () => { S.inv.lines.splice(i, 0, l); drawInv(); }); }, vdel: b => dropInv(b.dataset.id), near: b => { S.inv.lines[b.dataset.i].item = b.dataset.v; drawInv(); },
+  badd: () => { const i = $('#b-item'), p = find(i.value); if (!i.value.trim()) return i.focus(); if (!p) { openPrice(); S.f = { ...S.f, item: i.value.trim(), sup: S.bp.sup }; i.value = ''; return showPrice(); } if (!S.bp.add.includes(p.sku)) S.bp.add.push(p.sku); i.value = ''; drawBp(); $(`[data-bv="${p.sku}"]`)?.focus(); }, bsave: () => saveBp(),
+  uedit: b => { supForm(b.dataset.v); $('#v-add').scrollIntoView({ block: 'start' }); $('#u-p').focus(); }, ucancel: () => supForm(''), udel: b => { const k = 'suppliers/' + Core.hash(b.dataset.v), o = clone(D.suppliers[Core.hash(b.dataset.v)]); save(k, null, 'delete').then(ok => ok && toast(tr('انحذف المورد.', 'Supplier deleted.'), tr('تراجع', 'Undo'), () => save(k, o))); },
+  price: b => openPrice(b.dataset.s, b.dataset.key),
+  delprice: () => { const { sku, key } = S.f, o = clone(D.products[sku]), e = o.prices[key]; delete o.prices[key]; save('products/' + sku, o).then(ok => { if (!ok) return; S.f = {}; $('#d-price').close(); toast(tr('انحذف السعر.', 'Price deleted.'), tr('تراجع', 'Undo'), () => save('products/' + sku, { prices: { [key]: e } }, 'update')); }); },
+};
+function start(s) {
+  try { Object.assign(S, JSON.parse(localStorage.getItem('somo-staff') || '{}')); if (localStorage.getItem('somo-lang') === 'en') S.lang = 'en'; } catch {}
+  if (s?.cart) S = { ...S, ...s }; 
+  document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) act[b.dataset.a]?.(b); else if (e.target.tagName === 'DIALOG') e.target.close(); });
+  addEventListener('pointerdown', () => (down = true), true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => (down = false), true);
+  document.addEventListener('focusout', () => setTimeout(flush, 60));
+  document.addEventListener('input', e => { const t = e.target, x = t.dataset;
+    if (x.k) { S[x.k] = t.value; if (x.k === 'rq') drawItems(); else if (x.k === 'pq') drawPrices(); else if (x.k === 'hd') { S.hn = 20; drawOrders(); } else keep(); }
+    else if (x.inv) { S.inv[x.inv] = t.value; S.inv.ok = 0; hints(); } else if (x.lv) { S.inv.lines[t.closest('.il').dataset.il][x.lv] = t.value; S.inv.ok = 0; hints(); } else if (x.bv) { S.bp.v[x.bv] = t.value; S.bp.ok = 0; bhints(); }
+    else if (x.q) setQty(x.q, Core.num(t.value), true); else if (x.ed) { ((S.ed[x.ed] ||= {})[x.i] ||= {}).qty = t.value; cardTotal(x.ed); }
+    else if (x.f) { S.f[x.f] = t.value; verdict(); } else if (t.id === 's-u') S.urgent = t.checked; });
+  document.addEventListener('change', e => { const k = e.target.dataset.q; if (k) setQty(k, Core.num(e.target.value)); else if (e.target.id === 'b-sup') { S.bp = { sup: e.target.value, v: {}, add: [] }; e.target.blur(); drawBp(); } else if (e.target.id === 'bk-f' && e.target.files[0]) restore(e.target.files[0]); });
+  $('#fi').addEventListener('submit', e => { e.preventDefault(); saveInv(); }); $('#fu').addEventListener('submit', e => { e.preventDefault(); saveSup(); }); $('#fw').addEventListener('submit', e => { e.preventDefault(); pasted(); });
+  document.addEventListener('toggle', e => { const d = e.target; if (d.matches?.('.pr')) { if (d.open) S.open = d.dataset.sku; else if (S.open === d.dataset.sku) S.open = ''; } }, true);
+  $('#fs').addEventListener('submit', e => { e.preventDefault(); send(); }); $('#fn').addEventListener('submit', e => { e.preventDefault(); savePrice(); });
+  $('#fo').addEventListener('submit', e => { e.preventDefault(); const l = picking, s = canon($('#o-s').value), p = X.map.get(l.sku)?.last.find(q => q.s === s); pick(s, p?.p || 0); });
+  $('#fx').addEventListener('submit', e => { e.preventDefault(); const n = $('#x-n').value.trim(); if (!n) return; const it = X.items.find(i => [i.name, i.en].some(x => x && Core.norm(x) === Core.norm(n))); if (it) S.cart[it.sku] ||= 1; else S.extra.unshift({ id: uid(), name: n, unit: unitIn($('#x-u').value) || 'حبة', qty: 1 }); e.target.reset(); S.rq = ''; $('#r-q').value = ''; document.activeElement?.blur?.(); keep(); drawItems(); bar(); toast(tr(`أضفنا ${n}. حدد الكمية من فوق.`, `${n} added. Set the quantity above.`)); });
+  $('#d-price').addEventListener('close', () => { S.f.on = 0; });
+  for (const d of $$('dialog')) d.addEventListener('close', () => { if (d.contains($('#toast'))) document.body.append($('#toast')); });
+  addEventListener('hashchange', () => { late = false; document.activeElement?.blur?.(); draw(); scrollTo(0, 0); });
+  collect(); speak(); sync(); connect();
+}
+function connect() {
+  role = localStorage.getItem('somo-role') === 'owner' ? 'owner' : 'staff'; let q;
+  const again = () => { clearTimeout(q); q = setTimeout(() => { calc(); lists(); draw(); }, 10); };
+  for (const c of ['catalog', 'requests', 'products', 'buy', 'suppliers', 'invoices']) db.collection(c).onSnapshot(s => { const o = {}; for (const x of s.docs) o[x.id] = x.data(); D[c] = o; got[c] = 1; again(); });
+}
+start({});
+}
+</script>
+</body>
+</html>
